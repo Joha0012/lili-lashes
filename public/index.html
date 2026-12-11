@@ -1,0 +1,1242 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lili Lashes — Extensiones de Pestañas y Diseño de Mirada</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'rose-gold': '#C29282',
+        'champagne': '#E8CFC6',
+        'whatsapp': '#1B7A43',
+        'on-whatsapp': '#FFFFFF',
+        'light-primary': '#805347',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9C6B5E',
+        'light-on-primary-container': '#060606',
+        'light-secondary': '#715953',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCDBD3',
+        'light-on-secondary-container': '#4B261C',
+        'light-tertiary': '#3A635C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#527C74',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#1F1B19',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#E2D8D6',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF1EF',
+        'light-surface-container': '#F6ECE9',
+        'light-surface-container-high': '#F0E6E4',
+        'light-surface-container-highest': '#EBE0DE',
+        'light-on-surface': '#1F1B19',
+        'light-surface-variant': '#F3DED9',
+        'light-on-surface-variant': '#514440',
+        'light-outline': '#837470',
+        'light-outline-variant': '#D6C2BE',
+        'light-inverse-surface': '#352F2E',
+        'light-inverse-on-surface': '#F9EEEC',
+        'light-inverse-primary': '#F4B9A9',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#F4B9A9',
+        'dark-on-primary': '#4B261C',
+        'dark-primary-container': '#9C6B5E',
+        'dark-on-primary-container': '#060606',
+        'dark-secondary': '#DFC0B8',
+        'dark-on-secondary': '#3F2C27',
+        'dark-secondary-container': '#5A443E',
+        'dark-on-secondary-container': '#FCDBD3',
+        'dark-tertiary': '#A3CFC6',
+        'dark-on-tertiary': '#083731',
+        'dark-tertiary-container': '#6E9990',
+        'dark-on-tertiary-container': '#000706',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#171211',
+        'dark-on-background': '#EBE0DE',
+        'dark-surface': '#171211',
+        'dark-surface-dim': '#171211',
+        'dark-surface-bright': '#3E3837',
+        'dark-surface-container-lowest': '#110D0C',
+        'dark-surface-container-low': '#1F1B19',
+        'dark-surface-container': '#231F1D',
+        'dark-surface-container-high': '#2E2928',
+        'dark-surface-container-highest': '#393432',
+        'dark-on-surface': '#EBE0DE',
+        'dark-surface-variant': '#514440',
+        'dark-on-surface-variant': '#D6C2BE',
+        'dark-outline': '#9E8D89',
+        'dark-outline-variant': '#514440',
+        'dark-inverse-surface': '#EBE0DE',
+        'dark-inverse-on-surface': '#352F2E',
+        'dark-inverse-primary': '#805347',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..700;1,5..1200,400..600&amp;family=Poppins:wght@300;400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#inicio" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-8 h-8 rounded-full bg-light-secondary-container border border-champagne flex items-center justify-center text-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">Lili Lashes</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#sobre-mi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Sobre mí</a>
+          <a href="#certificados" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Certificados</a>
+          <a href="#servicios" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Servicios</a>
+          <a href="#galeria" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Galería</a>
+          <a href="#agenda" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Agenda</a>
+          <a href="#pagos" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Pagos</a>
+          <a href="#ubicacion" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Ubicación</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="https://www.instagram.com/lilashes01/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Lili Lashes" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-variant transition-colors duration-state-change">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 6.85A5.15 5.15 0 1 1 6.85 12 5.16 5.16 0 0 1 12 6.85zm0 1.8A3.35 3.35 0 1 0 15.35 12 3.35 3.35 0 0 0 12 8.65z"></path></svg>
+          </a>
+          <a href="https://wa.me/584220144808" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Lili Lashes" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-variant transition-colors duration-state-change">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.14.15-.3.31-.13.6.17.29.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"></path></svg>
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#agenda" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary active:scale-95 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Agendar Cita</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Hero Section -->
+      <section id="inicio" class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest border border-champagne">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">verified</span>
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Lashista Certificada · Ciudad Guayana</span>
+            </div>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+              Realza tu mirada natural sin dañar tus pestañas
+            </h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+              Con 3 años de experiencia especializada en diseño de mirada y salud ocular, creamos extensiones ligeras, higiénicas y personalizadas que reflejan tu propia esencia.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <!-- COMPONENT: button-primary -->
+              <a href="#agenda" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary active:scale-95 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+                <span data-design-text-token="label-lg">Agendar Cita</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#servicios" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Ver servicios</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">3 años</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Trayectoria certificada</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">100%</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Insumos hipoalergénicos</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">1 a 1</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Atención personalizada</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 relative">
+            <div class="rounded-xl overflow-hidden border border-champagne bg-light-surface-container-lowest p-gutter-sm">
+              <img data-img-slot="hero" src="https://lh3.googleusercontent.com/aida/ALJJyrCKKc-ZBKM-vXDSuPdt9L5pey-V9EW3_52gEMBXsu4IK7vsNg-HiU66QKyg6L4FInp9nNOQa7au8Hg7senIf4MtGYE6Hepqo-JM053zGANWtAdjmYQ_M7u4kE9izEaLyOhjH5-t-jjwRbpy14mkKpgBrSywHYsH3tUJv0zRuH0FjpCt1B-sy--NT2miTz4GZdSCNR0IaSgX61gvwhs4h4NfDPXK6LRHcSzq5NRxYttRTTi1jQ" alt="Extensiones de pestañas impecables y naturales en Lili Lashes" class="w-full aspect-[4/3] object-cover rounded-lg">
+            </div>
+            <div class="mt-gutter-md md:mt-0 md:absolute md:-bottom-5 md:left-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md max-w-xs">
+              <span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">spa</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Salud ocular primero</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Técnica limpia sin exceso de peso</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Sobre Mí -->
+      <section id="sobre-mi" class="bg-light-surface py-gutter-xl md:py-section">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5">
+            <div class="rounded-xl overflow-hidden border border-champagne bg-light-surface-container-low p-gutter-sm">
+              <img data-img-slot="about" src="https://lh3.googleusercontent.com/aida/ALJJyrDQ52SnECoiCtW5RKFeViiuFL0MX8mAegMbTDTgegkzenwENvx8JmP0WPEb_k5PRIkjO1qfQiVVwRxMC1sASgiFHxOaBV_mh4WzlToFjVxU_AU-LUFqKFLp1Y3m8IGUjCpnXJ923Rla5Zm0QeFZnP_atRqoM_wY3jztYEXoUxqR1egigKD_HJW9l7z1JXqh4eLGGAZsGpljT650PLnbcPRi8aHTxCUKjw5yXLLUJNSJ_ElLD_Oz9Q" alt="Liliana Stefania Carvajal, lashista certificada de Lili Lashes" class="w-full aspect-[3/4] object-cover rounded-lg">
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">Sobre Mí · Liliana Stefania Carvajal</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Diseño de mirada con enfoque en higiene, calma y salud ocular
+              </h2>
+            </div>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Durante estos 3 años de trayectoria como lashista certificada, he perfeccionado técnicas como pelo a pelo, volumen tecnológico en fibras U|W, laminado y pigmentación de cejas, trabajando exclusivamente con insumos hipoalergénicos y protocolos estrictos de esterilización.
+            </p>
+
+            <blockquote class="bg-light-surface-container-low border border-champagne rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-rose-gold" aria-hidden="true">format_quote</span>
+              <p class="font-body text-body-md text-light-on-surface text-pretty italic" data-design-text-token="body-md">
+                “Me inspiró el deseo de demostrar que unas pestañas impactantes no tienen por qué dañar las naturales. Durante estos 3 años, mi mayor satisfacción ha sido crear un espacio tranquilo donde cada clienta pueda desconectarse de su rutina y salir sintiéndose auténtica, cómoda y con una mirada que refleja su propia esencia.”
+              </p>
+            </blockquote>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true" data-original-icon="sanitization">circle</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Insumos hipoalergénicos</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Adhesivos de grado profesional y pinzas esterilizadas en cada cita.</p>
+                </div>
+              </article>
+
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">face_3</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Visagismo personalizado</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Evaluamos la forma de tu ojo y la fuerza de tu pestaña natural.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.5 Certificados Obtenidos -->
+      <section id="certificados" class="bg-light-surface border-t border-light-outline-variant py-gutter-xl md:py-section">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">Formación &amp; Respaldo Profesional</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Certificados obtenidos
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-sm" data-design-text-token="body-md">
+              Actualización continua en técnicas seguras de extensiones de pestañas, diseño de cejas e higiene ocular.
+            </p>
+          </div>
+
+          <div id="certificatesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="h-full bg-light-surface-container-low border border-champagne rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">workspace_premium</span>
+                </span>
+                <span class="font-mono text-mono-md text-light-primary bg-light-surface-container-lowest border border-champagne px-gutter-sm py-gutter-xs rounded-full tabular-nums">2023</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary">Formación Lashista Certificada</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">Certificación Profesional Pelo a Pelo</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Aislamiento seguro, mapeo personalizado y salud ocular aplicada a extensiones clásicas.</p>
+              </div>
+            </article>
+
+            <article class="h-full bg-light-surface-container-low border border-champagne rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">workspace_premium</span>
+                </span>
+                <span class="font-mono text-mono-md text-light-primary bg-light-surface-container-lowest border border-champagne px-gutter-sm py-gutter-xs rounded-full tabular-nums">2024</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary">Técnicas Avanzadas de Mirada</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">Especialización en Volumen Tecnológico U|W</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Diseño con fibras tecnológicas U y W de bajo peso para máxima retención sin sobrecarga.</p>
+              </div>
+            </article>
+
+            <article class="h-full bg-light-surface-container-low border border-champagne rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">workspace_premium</span>
+                </span>
+                <span class="font-mono text-mono-md text-light-primary bg-light-surface-container-lowest border border-champagne px-gutter-sm py-gutter-xs rounded-full tabular-nums">2025</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary">Visagismo y Estética Facial</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">Laminado, Diseño y Pigmentación de Cejas</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Protocolos de laminado, depilación con cera tibia e higiene profesional.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Catálogo de Servicios -->
+      <section id="servicios" class="bg-light-surface-container-low border-y border-light-outline-variant py-gutter-xl md:py-section">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">Catálogo de Servicios</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Tratamientos diseñados para cuidar y realzar tu mirada
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-sm" data-design-text-token="body-md">
+              Selecciona tu servicio favorito para precargarlo directamente en la agenda de citas.
+            </p>
+          </div>
+
+          <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Servicio 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Extensiones de Pestañas pelo a pelo</h3>
+                  <span class="font-mono text-mono-md text-light-primary bg-light-surface-container px-gutter-sm py-gutter-xs rounded-full tabular-nums shrink-0" data-design-text-token="mono-md">$25</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Aplicación clásica de una fibra ultraligera por cada pestaña natural para un acabado limpio, sutil y elegante.
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+                  90 – 120 min
+                </span>
+                <button type="button" onclick="selectServiceAndScroll('Extensiones de Pestañas pelo a pelo ($25)')" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Reservar</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Servicio 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Volumen Tecnológico fibras U|W</h3>
+                  <span class="font-mono text-mono-md text-light-primary bg-light-surface-container px-gutter-sm py-gutter-xs rounded-full tabular-nums shrink-0" data-design-text-token="mono-md">$25</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Fibras tecnológicas en forma de U y W que aportan densidad y textura plumosa sin sobrecargar la pestaña natural.
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+                  120 min
+                </span>
+                <button type="button" onclick="selectServiceAndScroll('Volumen Tecnológico fibras U|W ($25)')" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Reservar</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Servicio 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Epilación con cera, corporal y facial</h3>
+                  <span class="font-mono text-mono-md text-light-primary bg-light-surface-container px-gutter-sm py-gutter-xs rounded-full tabular-nums shrink-0" data-design-text-token="mono-md">$10 min.</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Epilación suave con cera tibia hipoalergénica para rostro y zonas corporales, cuidando la barrera de tu piel.
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+                  20 – 45 min
+                </span>
+                <button type="button" onclick="selectServiceAndScroll('Epilación con cera, corporal y facial ($10 min.)')" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Reservar</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Servicio 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Laminado de Cejas</h3>
+                  <span class="font-mono text-mono-md text-light-primary bg-light-surface-container px-gutter-sm py-gutter-xs rounded-full tabular-nums shrink-0" data-design-text-token="mono-md">$25</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Alisado semipermanente que disciplina, peina hacia arriba y aporta mayor volumen visual a tus cejas naturales.
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+                  45 – 60 min
+                </span>
+                <button type="button" onclick="selectServiceAndScroll('Laminado de Cejas ($25)')" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Reservar</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Servicio 5 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Pigmentación con Cera</h3>
+                  <span class="font-mono text-mono-md text-light-primary bg-light-surface-container px-gutter-sm py-gutter-xs rounded-full tabular-nums shrink-0" data-design-text-token="mono-md">$25</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Diseño anatómico de cejas con depilación precisa en cera y pigmentación suave para enmarcar el rostro.
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+                  45 min
+                </span>
+                <button type="button" onclick="selectServiceAndScroll('Pigmentación con Cera ($25)')" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Reservar</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Servicio 6 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Retoque y Retiro seguro</h3>
+                  <span class="font-mono text-mono-md text-light-primary bg-light-surface-container px-gutter-sm py-gutter-xs rounded-full tabular-nums shrink-0" data-design-text-token="mono-md">$5</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Mantenimiento de set o retiro profesional con removedor en crema suave que protege la integridad de tus pestañas.
+                </p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+                  30 – 60 min
+                </span>
+                <button type="button" onclick="selectServiceAndScroll('Retoque y Retiro seguro ($5)')" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Reservar</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Galería de Trabajos (Antes y Después) -->
+      <section id="galeria" class="bg-light-surface py-gutter-xl md:py-section">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">Portafolio · @lilashes01</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Resultados reales: Antes y Después
+              </h2>
+            </div>
+            <a href="https://www.instagram.com/lilashes01/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm self-start md:self-auto px-gutter-lg py-2.5 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 6.85A5.15 5.15 0 1 1 6.85 12 5.16 5.16 0 0 1 12 6.85zm0 1.8A3.35 3.35 0 1 0 15.35 12 3.35 3.35 0 0 0 12 8.65z"></path></svg>
+              <span data-design-text-token="label-lg">Seguir a @lilashes01</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Destacado Antes y Después -->
+            <figure class="md:col-span-6 bg-light-surface-container-low border border-champagne rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+              <div class="relative overflow-hidden rounded-lg">
+                <img data-img-slot="galleryBeforeAfter" src="https://lh3.googleusercontent.com/aida/ALJJyrAqaUk3JsvRCNLpcjQcfR5HdBiZmaaDTuDJikldX7OV5ik4DJtu75jd4WVB5OEg4LOgq09Bu1D2xihws_exytIaApX23Amswo3aOn0jJOWSiVSRdiCH6AI9bLXeChh6jzU7POyWfNy0IFjPaI1BZvVI2U4gQgBrQ-j2QMJgjRXWEU4qV2nxEDwoZ8iXiAsvTfTS2t7KLAbGaHnRZMXol-KXLHTWWpaWbDSgIvg8zQzWEDiOR-w5lnn41mVstICc" alt="Comparativa Antes y Después de extensiones de pestañas en Lili Lashes" class="w-full aspect-[4/3] object-cover">
+                <div class="absolute top-3 left-3 flex items-center gap-gutter-xs">
+                  <span class="px-gutter-sm py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm border border-light-outline-variant" data-design-text-token="label-sm">Antes y Después</span>
+                </div>
+              </div>
+              <figcaption class="flex items-center justify-between gap-gutter-md">
+                <div>
+                  <h3 data-img-title="galleryBeforeAfter" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Transformación de mirada</h3>
+                  <p data-img-subtitle="galleryBeforeAfter" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Curvatura y longitud adaptadas a la anatomía del ojo.</p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <!-- Grid de 3 trabajos -->
+            <div class="md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-sm">
+                <img data-img-slot="galleryWork1" src="https://lh3.googleusercontent.com/aida/ALJJyrAGWqklqUTa_-5Aoq1nl_0ikQrWqRD-DD4UpM6po7NNJjZcHcPOOPE55mOeJDHvV7ShINJIjRb1-3KggyOBoL-XUBq75jFFo1wm9j20AMXqBS5ygaVTDiqKNizLK8717xjwFpkyFCinbPvE26SXkxKfAu8RUu6BEhKEItDSQabXDSvn6COMNbUoHDisOlnj9j35nC3TPCjL8_2yEuo6dK0vM0Dz8354W7W2EWAFXjtHsEMGC8rB9Dzlop0v6w" alt="Extensiones Pelo a Pelo acabado natural" class="w-full aspect-square object-cover rounded-md">
+                <figcaption class="px-gutter-xs pb-gutter-xs">
+                  <span data-img-title="galleryWork1" class="font-title text-title-md text-light-on-surface block" data-design-text-token="title-md">Pelo a Pelo</span>
+                  <span data-img-subtitle="galleryWork1" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Efecto rímel ligero</span>
+                </figcaption>
+              </figure>
+
+              <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-sm">
+                <img data-img-slot="galleryWork2" src="https://lh3.googleusercontent.com/aida/ALJJyrA3HGXIFzAoBQ5V4yLOLKsAoKBWD3qD8QUK1DGGgADFJMbEgyOT70K0sm1TcBOgqDEToq-IXC0JIBMSzwaeKHBEhTEGaUxy7CO-_xzUwiEQVRt2AuLGk4tXNqBqqSBPM7-2OfXHsftWX_zeRmLq-cyEJgkKztW7ed8KopLeWVPrIYtyzfu8pCvi9vGJY77rJdS_4F6xaxgHU98G40mw-z1fQOCGehwxUMCUlyCbOowA8wzpitXIs8i-rkyu" alt="Volumen Tecnológico fibras U y W" class="w-full aspect-square object-cover rounded-md">
+                <figcaption class="px-gutter-xs pb-gutter-xs">
+                  <span data-img-title="galleryWork2" class="font-title text-title-md text-light-on-surface block" data-design-text-token="title-md">Volumen U|W</span>
+                  <span data-img-subtitle="galleryWork2" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Densidad suave y plumosa</span>
+                </figcaption>
+              </figure>
+
+              <figure class="sm:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-sm grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-center">
+                <img data-img-slot="galleryWork3" src="https://lh3.googleusercontent.com/aida/ALJJyrCgoni2_o_789uX2aZKzIkcnLORHzzXUQXjvCpkLpy5Qf9-ya6Nd1l9aNyro-GUxJBTrmjZvi9KHemjU4tutGdxtzbtXQ-tFffkWYaI0kOqHC-o3PwNt5lXj2Dnlgyzny6X-zqbnTPg_eGo8rj82R9stKQLVlXb9JOPE7ghcQ2lceTnZlWZvOoNzu4e0Yuo4b5zmtu82xYsd0ELnpxotGgPcxhwEg0vLwv7twh2qnbSPYT18bYIgtE3BNNMKBZI" alt="Laminado y Pigmentación de Cejas" class="w-full aspect-[4/3] object-cover rounded-md">
+                <figcaption class="px-gutter-xs flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Diseño de Cejas</span>
+                  <h3 data-img-title="galleryWork3" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Laminado y Pigmentación</h3>
+                  <p data-img-subtitle="galleryWork3" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Cejas definidas, peinadas y simétricas que armonizan todo tu rostro.</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Agenda de Citas -->
+      <section id="agenda" class="bg-light-surface-container-low border-y border-light-outline-variant py-gutter-xl md:py-section">
+        <div class="max-w-4xl mx-auto px-page-margin md:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="text-center flex flex-col items-center gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">Agenda Online</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Reserva tu cita en menos de un minuto
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Elige tu tratamiento, selecciona el día y la hora que prefieras y recibe confirmación inmediata.
+            </p>
+          </div>
+
+          <form id="bookingForm" class="bg-light-surface-container-lowest border border-champagne rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <!-- Paso 1: Servicio -->
+            <div class="flex flex-col gap-gutter-sm">
+              <label for="bookingService" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                1. Selecciona el servicio
+              </label>
+              <select id="bookingService" name="service" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="Extensiones de Pestañas pelo a pelo ($25)">Extensiones de Pestañas pelo a pelo — $25</option>
+                <option value="Volumen Tecnológico fibras U|W ($25)">Volumen Tecnológico fibras U|W — $25</option>
+                <option value="Epilación con cera, corporal y facial ($10 min.)">Epilación con cera, corporal y facial — $10 min.</option>
+                <option value="Laminado de Cejas ($25)">Laminado de Cejas — $25</option>
+                <option value="Pigmentación con Cera ($25)">Pigmentación con Cera — $25</option>
+                <option value="Retoque y Retiro seguro ($5)">Retoque y Retiro seguro — $5</option>
+              </select>
+            </div>
+
+            <!-- Paso 2: Fecha y Hora -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <label for="bookingDate" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                  2. Elige la fecha
+                </label>
+                <input id="bookingDate" type="date" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Lunes a Sábado (Domingos previa cita)</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">3. Horario disponible</span>
+                <div id="timeSlots" class="grid grid-cols-3 gap-gutter-sm">
+                  <button type="button" data-time="9:00 AM" class="time-slot-btn py-2.5 px-gutter-sm rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-md tabular-nums transition-colors duration-state-change">9:00 AM</button>
+                  <button type="button" data-time="10:30 AM" class="time-slot-btn py-2.5 px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-md tabular-nums hover:bg-light-surface-container transition-colors duration-state-change">10:30 AM</button>
+                  <button type="button" data-time="12:00 PM" class="time-slot-btn py-2.5 px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-md tabular-nums hover:bg-light-surface-container transition-colors duration-state-change">12:00 PM</button>
+                  <button type="button" data-time="2:00 PM" class="time-slot-btn py-2.5 px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-md tabular-nums hover:bg-light-surface-container transition-colors duration-state-change">2:00 PM</button>
+                  <button type="button" data-time="3:30 PM" class="time-slot-btn py-2.5 px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-md tabular-nums hover:bg-light-surface-container transition-colors duration-state-change">3:30 PM</button>
+                  <button type="button" data-time="5:00 PM" class="time-slot-btn py-2.5 px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-md tabular-nums hover:bg-light-surface-container transition-colors duration-state-change">5:00 PM</button>
+                </div>
+                <input type="hidden" id="bookingTime" value="9:00 AM">
+              </div>
+            </div>
+
+            <!-- Paso 3: Datos personales -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Nombre y Apellido</span>
+                <input id="bookingName" type="text" required placeholder="Ej. Valeria Mendoza" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Teléfono WhatsApp</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md">phone_iphone</span>
+                  <input id="bookingPhone" type="tel" required placeholder="+58 412 000 0000" inputmode="tel" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </label>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Puedes apartar tu cupo realizando el abono en la sección de métodos de pago.
+              </p>
+              <!-- COMPONENT: button-primary -->
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary active:scale-95 transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-lg">Confirmar Cita</span>
+              </button>
+            </div>
+
+            <!-- Confirmación dinámica -->
+            <div id="bookingConfirmation" class="hidden bg-light-surface-container-low border border-light-tertiary rounded-lg p-gutter-lg flex flex-col gap-gutter-md" role="status" aria-live="polite">
+              <div class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-headline-md text-light-tertiary shrink-0" aria-hidden="true">task_alt</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">¡Solicitud de cita registrada!</h3>
+                  <p id="confirmationSummary" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md"></p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <a id="whatsappBookingLink" href="https://wa.me/584220144808" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-whatsapp text-on-whatsapp font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-lg">Confirmar por WhatsApp</span>
+                </a>
+                <a href="#pagos" class="font-label text-label-lg text-light-primary underline underline-offset-4" data-design-text-token="label-lg">Ver datos para abono</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 6. Métodos y Datos de Pago -->
+      <section id="pagos" class="bg-light-surface py-gutter-xl md:py-section">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">Métodos y Datos de Pago</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Opciones cómodas para tu abono o pago total
+              </h2>
+            </div>
+            <!-- COMPONENT: button-with-icon -->
+            <a href="https://wa.me/584220144808?text=Hola%20Lili%20Lashes%2C%20adjunto%20el%20comprobante%20de%20pago%20para%20mi%20cita." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm self-start md:self-auto px-gutter-lg py-3 rounded-full bg-whatsapp text-on-whatsapp font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg">Enviar comprobante por WhatsApp</span>
+            </a>
+          </div>
+
+          <div id="paymentMethodsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <!-- Pago Móvil -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Pago Móvil</span>
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">smartphone</span>
+                </div>
+                <dl class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                  <div class="flex justify-between gap-gutter-sm"><dt>Banco:</dt><dd class="text-light-on-surface font-medium">Banesco (0134)</dd></div>
+                  <div class="flex justify-between gap-gutter-sm"><dt>Teléfono:</dt><dd class="font-mono text-mono-md text-light-on-surface tabular-nums">0422-0144808</dd></div>
+                  <div class="flex justify-between gap-gutter-sm"><dt>C.I.:</dt><dd class="font-mono text-mono-md text-light-on-surface tabular-nums">V-27.458.910</dd></div>
+                </dl>
+              </div>
+              <button type="button" onclick="copyText('Banesco 0134 | 0422-0144808 | V-27.458.910', this)" class="inline-flex items-center justify-center gap-gutter-xs w-full py-2 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                <span>Copiar datos</span>
+              </button>
+            </article>
+
+            <!-- Transferencia Bancaria -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Transferencia bancaria</span>
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">account_balance</span>
+                </div>
+                <dl class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                  <div class="flex justify-between gap-gutter-sm"><dt>Banco:</dt><dd class="text-light-on-surface font-medium">Banesco</dd></div>
+                  <div class="flex justify-between gap-gutter-sm"><dt>Cuenta:</dt><dd class="font-mono text-mono-md text-light-on-surface tabular-nums">0134-0946-3200-0184-9210</dd></div>
+                  <div class="flex justify-between gap-gutter-sm"><dt>Titular:</dt><dd class="text-light-on-surface">Liliana Carvajal</dd></div>
+                </dl>
+              </div>
+              <button type="button" onclick="copyText('0134-0946-3200-0184-9210', this)" class="inline-flex items-center justify-center gap-gutter-xs w-full py-2 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                <span>Copiar cuenta</span>
+              </button>
+            </article>
+
+            <!-- Zinli -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Zinli</span>
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">wallet</span>
+                </div>
+                <dl class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                  <div class="flex justify-between gap-gutter-sm"><dt>Correo:</dt><dd class="text-light-on-surface font-medium">lilashes01@gmail.com</dd></div>
+                  <div class="flex justify-between gap-gutter-sm"><dt>Titular:</dt><dd class="text-light-on-surface">Liliana Carvajal</dd></div>
+                </dl>
+              </div>
+              <button type="button" onclick="copyText('lilashes01@gmail.com', this)" class="inline-flex items-center justify-center gap-gutter-xs w-full py-2 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                <span>Copiar correo Zinli</span>
+              </button>
+            </article>
+
+            <!-- Binance -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Binance Pay</span>
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">currency_exchange</span>
+                </div>
+                <dl class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                  <div class="flex justify-between gap-gutter-sm"><dt>Pay ID / Correo:</dt><dd class="text-light-on-surface font-medium">lilashes01@gmail.com</dd></div>
+                  <div class="flex justify-between gap-gutter-sm"><dt>Moneda:</dt><dd class="font-mono text-mono-md text-light-on-surface">USDT</dd></div>
+                </dl>
+              </div>
+              <button type="button" onclick="copyText('lilashes01@gmail.com', this)" class="inline-flex items-center justify-center gap-gutter-xs w-full py-2 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                <span>Copiar Binance Pay</span>
+              </button>
+            </article>
+
+            <!-- Efectivo -->
+            <article class="md:col-span-2 bg-light-surface-container-low border border-champagne rounded-lg p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <span class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Efectivo en estudio</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Aceptamos divisas en buen estado directamente en el estudio al finalizar tu servicio. Recuerda enviar el comprobante si realizas abono previo.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Ubicación y Horarios -->
+      <section id="ubicacion" class="bg-light-surface-container-low border-t border-light-outline-variant py-gutter-xl md:py-section">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm text-light-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">location_on</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ubicación del Estudio</h2>
+            </div>
+            <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg">
+              Edificio Metropolitano Alta Vista, diagonal al C.C. Ciudad Alta Vista 1, al lado del antiguo Banco de Venezuela, Ciudad Guayana 8050.
+            </p>
+            <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-md">
+              <a href="https://wa.me/584220144808?text=Hola%20Lili%20Lashes%2C%20quisiera%20indicaciones%20para%20llegar%20al%20estudio." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline underline-offset-4">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+                <span data-design-text-token="label-lg">Solicitar ubicación exacta por WhatsApp</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm text-light-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">schedule</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Horario de Atención</h2>
+            </div>
+            <dl class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-light-outline-variant">
+                <dt class="font-body text-body-md text-light-on-surface-variant">Lunes a Sábado</dt>
+                <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">9:00 AM – 6:00 PM</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs">
+                <dt class="font-body text-body-md text-light-on-surface-variant">Domingos</dt>
+                <dd class="font-label text-label-lg text-light-primary">Previa cita</dd>
+              </div>
+            </dl>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Atención exclusiva con cita previa para dedicarte el tiempo y la tranquilidad que mereces.
+            </p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-gutter-xl">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Lili Lashes</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Liliana Stefania Carvajal · Ciudad Guayana 8050</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="https://www.instagram.com/lilashes01/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 6.85A5.15 5.15 0 1 1 6.85 12 5.16 5.16 0 0 1 12 6.85zm0 1.8A3.35 3.35 0 1 0 15.35 12 3.35 3.35 0 0 0 12 8.65z"></path></svg>
+            <span data-design-text-token="label-sm">@lilashes01</span>
+          </a>
+
+          <a href="https://wa.me/584220144808" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.14.15-.3.31-.13.6.17.29.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"></path></svg>
+            <span class="font-mono tabular-nums" data-design-text-token="label-sm">+58 422 014 4808</span>
+          </a>
+
+          <a href="/admin" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            <span>Admin</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/584220144808?text=Hola%20Lili%20Lashes%2C%20quisiera%20hacer%20una%20consulta%20sobre%20sus%20servicios." target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp" class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-gutter-sm px-gutter-md py-3 rounded-full bg-whatsapp text-on-whatsapp font-label text-label-lg shadow-lg hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+      <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.14.15-.3.31-.13.6.17.29.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"></path></svg>
+      <span class="hidden sm:inline" data-design-text-token="label-lg">WhatsApp</span>
+    </a>
+
+  </div>
+
+  <!-- Lightbox Modal para Certificados -->
+  <div id="certLightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4" role="dialog" aria-modal="true" aria-labelledby="certLightboxTitle" onclick="if (event.target === this) closeCertLightbox()">
+    <div class="relative max-w-2xl w-full bg-light-surface-container-lowest border border-champagne rounded-xl p-4 sm:p-6 flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p id="certLightboxMeta" class="font-label text-label-sm text-light-primary"></p>
+          <h3 id="certLightboxTitle" class="font-title text-title-lg text-light-on-surface"></h3>
+        </div>
+        <button type="button" onclick="closeCertLightbox()" aria-label="Cerrar vista ampliada" class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-variant inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="rounded-lg overflow-hidden bg-light-surface-container-low border border-champagne max-h-[75vh] flex items-center justify-center">
+        <img id="certLightboxImg" src="" alt="" class="max-h-[72vh] w-auto object-contain">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set default date to tomorrow
+    (function () {
+      var dateInput = document.getElementById('bookingDate');
+      if (dateInput) {
+        var tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        var yyyy = tomorrow.getFullYear();
+        var mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+        var dd = String(tomorrow.getDate()).padStart(2, '0');
+        var minStr = yyyy + '-' + mm + '-' + dd;
+        dateInput.min = minStr;
+        dateInput.value = minStr;
+      }
+    })();
+
+    function escapeHtml(text) {
+      var div = document.createElement('div');
+      div.textContent = text == null ? '' : String(text);
+      return div.innerHTML;
+    }
+
+    // Select service from catalog button and scroll to agenda
+    function selectServiceAndScroll(serviceName) {
+      var selectEl = document.getElementById('bookingService');
+      if (selectEl) {
+        for (var i = 0; i < selectEl.options.length; i++) {
+          if (selectEl.options[i].value === serviceName) {
+            selectEl.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      var agendaEl = document.getElementById('agenda');
+      if (agendaEl) {
+        agendaEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function renderDynamicSiteConfig(cfg) {
+      if (!cfg) return;
+
+      // 1. Render services catalog and booking dropdown
+      if (Array.isArray(cfg.services) && cfg.services.length > 0) {
+        var grid = document.getElementById('servicesGrid');
+        var selectEl = document.getElementById('bookingService');
+
+        if (grid) {
+          grid.innerHTML = '';
+          cfg.services.forEach(function (svc) {
+            var bookingValue = svc.title + ' (' + svc.price + ')';
+            var card = document.createElement('article');
+            card.setAttribute('data-component-id', 'card-action');
+            card.setAttribute('data-component-type', 'card');
+            card.setAttribute('data-component-variant', 'action');
+            card.className = 'h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md';
+
+            card.innerHTML =
+              '<div class="flex flex-col gap-gutter-sm">' +
+                '<header class="flex items-start justify-between gap-gutter-md">' +
+                  '<h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">' + escapeHtml(svc.title) + '</h3>' +
+                  '<span class="font-mono text-mono-md text-light-primary bg-light-surface-container px-gutter-sm py-gutter-xs rounded-full tabular-nums shrink-0" data-design-text-token="mono-md">' + escapeHtml(svc.price) + '</span>' +
+                '</header>' +
+                '<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">' + escapeHtml(svc.description) + '</p>' +
+              '</div>' +
+              '<footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">' +
+                '<span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">' +
+                  '<span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>' +
+                  '<span>' + escapeHtml(svc.duration) + '</span>' +
+                '</span>' +
+                '<button type="button" class="reserve-service-btn inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">' +
+                  '<span data-design-text-token="label-lg">Reservar</span>' +
+                '</button>' +
+              '</footer>';
+
+            var btn = card.querySelector('.reserve-service-btn');
+            if (btn) {
+              btn.addEventListener('click', function () {
+                selectServiceAndScroll(bookingValue);
+              });
+            }
+            grid.appendChild(card);
+          });
+        }
+
+        if (selectEl) {
+          var prevVal = selectEl.value;
+          selectEl.innerHTML = '';
+          cfg.services.forEach(function (svc) {
+            var opt = document.createElement('option');
+            opt.value = svc.title + ' (' + svc.price + ')';
+            opt.textContent = svc.title + ' — ' + svc.price;
+            selectEl.appendChild(opt);
+          });
+          if (prevVal) {
+            for (var i = 0; i < selectEl.options.length; i++) {
+              if (selectEl.options[i].value === prevVal) {
+                selectEl.selectedIndex = i;
+                break;
+              }
+            }
+          }
+        }
+      }
+
+      // 2. Render dynamic images & captions
+      if (cfg.images && typeof cfg.images === 'object') {
+        Object.keys(cfg.images).forEach(function (slot) {
+          var item = cfg.images[slot];
+          if (!item) return;
+          var imgEl = document.querySelector('[data-img-slot="' + slot + '"]');
+          if (imgEl && item.url) {
+            imgEl.src = item.url;
+            if (item.alt) imgEl.alt = item.alt;
+          }
+          var titleEl = document.querySelector('[data-img-title="' + slot + '"]');
+          if (titleEl && item.title) {
+            titleEl.textContent = item.title;
+          }
+          var subtitleEl = document.querySelector('[data-img-subtitle="' + slot + '"]');
+          if (subtitleEl && item.subtitle) {
+            subtitleEl.textContent = item.subtitle;
+          }
+        });
+      }
+
+      // 3. Render dynamic payment methods & cash note
+      var payGrid = document.getElementById('paymentMethodsGrid');
+      if (payGrid && Array.isArray(cfg.paymentMethods)) {
+        payGrid.innerHTML = '';
+        cfg.paymentMethods.forEach(function (pm) {
+          if (pm.enabled === false) return;
+          var card = document.createElement('article');
+          card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md';
+
+          var fieldsHtml = '';
+          if (Array.isArray(pm.fields)) {
+            pm.fields.forEach(function (f) {
+              var valClass = f.mono
+                ? 'font-mono text-mono-md text-light-on-surface tabular-nums text-right'
+                : 'text-light-on-surface font-medium text-right';
+              fieldsHtml +=
+                '<div class="flex justify-between gap-gutter-sm">' +
+                  '<dt>' + escapeHtml(f.label) + ':</dt>' +
+                  '<dd class="' + valClass + '">' + escapeHtml(f.value) + '</dd>' +
+                '</div>';
+            });
+          }
+
+          card.innerHTML =
+            '<div class="flex flex-col gap-gutter-sm">' +
+              '<div class="flex items-center justify-between">' +
+                '<span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">' + escapeHtml(pm.name) + '</span>' +
+                '<span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">' + escapeHtml(pm.icon || 'payments') + '</span>' +
+              '</div>' +
+              '<dl class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">' +
+                fieldsHtml +
+              '</dl>' +
+            '</div>' +
+            '<button type="button" class="copy-pay-btn inline-flex items-center justify-center gap-gutter-xs w-full py-2 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-light-surface-variant transition-colors duration-state-change">' +
+              '<span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>' +
+              '<span>' + escapeHtml(pm.copyLabel || 'Copiar datos') + '</span>' +
+            '</button>';
+
+          var copyBtn = card.querySelector('.copy-pay-btn');
+          if (copyBtn) {
+            copyBtn.addEventListener('click', function () {
+              copyText(pm.copyValue || '', copyBtn);
+            });
+          }
+          payGrid.appendChild(card);
+        });
+
+        if (cfg.cashPayment && cfg.cashPayment.enabled !== false) {
+          var cashCard = document.createElement('article');
+          cashCard.className = 'md:col-span-2 bg-light-surface-container-low border border-champagne rounded-lg p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md';
+          cashCard.innerHTML =
+            '<div class="flex items-start gap-gutter-md">' +
+              '<span class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">' +
+                '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>' +
+              '</span>' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">' + escapeHtml(cfg.cashPayment.title || 'Efectivo en estudio') + '</h3>' +
+                '<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">' + escapeHtml(cfg.cashPayment.description || '') + '</p>' +
+              '</div>' +
+            '</div>';
+          payGrid.appendChild(cashCard);
+        }
+      }
+
+      // 4. Render dynamic certificates
+      var certSection = document.getElementById('certificados');
+      var certGrid = document.getElementById('certificatesGrid');
+      if (certSection && certGrid && Array.isArray(cfg.certificates)) {
+        var visibleCerts = cfg.certificates.filter(function (c) { return c.enabled !== false; });
+        if (visibleCerts.length === 0) {
+          certSection.classList.add('hidden');
+        } else {
+          certSection.classList.remove('hidden');
+          certGrid.innerHTML = '';
+          visibleCerts.forEach(function (cert) {
+            var card = document.createElement('article');
+            card.className = 'h-full bg-light-surface-container-low border border-champagne rounded-lg p-gutter-lg flex flex-col gap-gutter-md';
+
+            var mediaHtml = '';
+            if (cert.imageUrl) {
+              mediaHtml =
+                '<button type="button" class="cert-zoom-btn group relative overflow-hidden rounded-md border border-champagne bg-light-surface-container-lowest aspect-[4/3] w-full text-left" aria-label="Ampliar certificado ' + escapeHtml(cert.title) + '">' +
+                  '<img src="' + escapeHtml(cert.imageUrl) + '" alt="Certificado ' + escapeHtml(cert.title) + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">' +
+                  '<span class="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant text-light-on-surface font-label text-label-sm">' +
+                    '<span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>' +
+                    '<span>Ver</span>' +
+                  '</span>' +
+                '</button>';
+            }
+
+            var headerBadgeHtml =
+              '<div class="flex items-center justify-between gap-gutter-sm">' +
+                '<span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0">' +
+                  '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">workspace_premium</span>' +
+                '</span>' +
+                (cert.year
+                  ? '<span class="font-mono text-mono-md text-light-primary bg-light-surface-container-lowest border border-champagne px-gutter-sm py-gutter-xs rounded-full tabular-nums">' + escapeHtml(cert.year) + '</span>'
+                  : '') +
+              '</div>';
+
+            card.innerHTML =
+              mediaHtml +
+              headerBadgeHtml +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                (cert.institution ? '<span class="font-label text-label-sm text-light-primary">' + escapeHtml(cert.institution) + '</span>' : '') +
+                '<h3 class="font-title text-title-lg text-light-on-surface">' + escapeHtml(cert.title) + '</h3>' +
+                (cert.description ? '<p class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(cert.description) + '</p>' : '') +
+              '</div>';
+
+            var zoomBtn = card.querySelector('.cert-zoom-btn');
+            if (zoomBtn) {
+              zoomBtn.addEventListener('click', function () {
+                openCertLightbox(cert);
+              });
+            }
+            certGrid.appendChild(card);
+          });
+        }
+      }
+    }
+
+    function openCertLightbox(cert) {
+      var modal = document.getElementById('certLightbox');
+      if (!modal || !cert) return;
+      document.getElementById('certLightboxImg').src = cert.imageUrl;
+      document.getElementById('certLightboxImg').alt = 'Certificado ' + (cert.title || '');
+      document.getElementById('certLightboxTitle').textContent = cert.title || '';
+      var meta = [cert.institution, cert.year].filter(Boolean).join(' · ');
+      document.getElementById('certLightboxMeta').textContent = meta;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCertLightbox() {
+      var modal = document.getElementById('certLightbox');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeCertLightbox();
+    });
+
+    // Hydrate prices & images from backend API
+    (function () {
+      fetch('/api/config', { cache: 'no-store' })
+        .then(function (res) {
+          return res.ok ? res.json() : null;
+        })
+        .then(function (data) {
+          if (data) renderDynamicSiteConfig(data);
+        })
+        .catch(function () {
+          // Keep static fallback content if offline
+        });
+    })();
+
+    // Interactive time slot selection
+    var slotButtons = document.querySelectorAll('.time-slot-btn');
+    var hiddenTime = document.getElementById('bookingTime');
+    slotButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        slotButtons.forEach(function (b) {
+          b.classList.remove('border-light-primary', 'bg-light-secondary-container', 'text-light-on-secondary-container');
+          b.classList.add('border-light-outline-variant', 'bg-light-surface-container-low', 'text-light-on-surface');
+        });
+        btn.classList.remove('border-light-outline-variant', 'bg-light-surface-container-low', 'text-light-on-surface');
+        btn.classList.add('border-light-primary', 'bg-light-secondary-container', 'text-light-on-secondary-container');
+        if (hiddenTime) hiddenTime.value = btn.getAttribute('data-time');
+      });
+    });
+
+    // Booking form submission
+    var bookingForm = document.getElementById('bookingForm');
+    if (bookingForm) {
+      bookingForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var service = document.getElementById('bookingService').value;
+        var date = document.getElementById('bookingDate').value;
+        var time = document.getElementById('bookingTime').value;
+        var name = document.getElementById('bookingName').value.trim();
+        var phone = document.getElementById('bookingPhone').value.trim();
+
+        var summary = name + ', tu cita para ' + service + ' el día ' + date + ' a las ' + time + ' está pre-reservada. Contáctanos al instante para confirmar tu cupo.';
+        document.getElementById('confirmationSummary').textContent = summary;
+
+        var waMessage = 'Hola Lili Lashes, quiero confirmar mi cita:%0A• Nombre: ' + encodeURIComponent(name) + '%0A• Teléfono: ' + encodeURIComponent(phone) + '%0A• Servicio: ' + encodeURIComponent(service) + '%0A• Fecha: ' + encodeURIComponent(date) + '%0A• Hora: ' + encodeURIComponent(time);
+        document.getElementById('whatsappBookingLink').href = 'https://wa.me/584220144808?text=' + waMessage;
+
+        document.getElementById('bookingConfirmation').classList.remove('hidden');
+      });
+    }
+
+    // Copy payment details helper
+    function copyText(text, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function () {});
+      }
+      var labelSpan = btn.querySelector('span:last-child');
+      if (labelSpan) {
+        var original = labelSpan.textContent;
+        labelSpan.textContent = '¡Copiado!';
+        setTimeout(function () {
+          labelSpan.textContent = original;
+        }, 1800);
+      }
+    }
+  </script>
+
+</body></html>

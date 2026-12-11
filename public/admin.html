@@ -1,0 +1,1074 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin — Lili Lashes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'rose-gold': '#C29282',
+        'champagne': '#E8CFC6',
+        'light-primary': '#805347',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#715953',
+        'light-secondary-container': '#FCDBD3',
+        'light-on-secondary-container': '#4B261C',
+        'light-tertiary': '#3A635C',
+        'light-error': '#BA1A1A',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF1EF',
+        'light-surface-container': '#F6ECE9',
+        'light-surface-variant': '#F3DED9',
+        'light-on-surface': '#1F1B19',
+        'light-on-surface-variant': '#514440',
+        'light-outline-variant': '#D6C2BE',
+      },
+      fontFamily: {
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@500;600;700&amp;family=Poppins:wght@300;400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 right-5 z-50 hidden max-w-sm rounded-xl border px-4 py-3 shadow-lg transition-all">
+    <div class="flex items-start gap-2.5">
+      <span id="toastIcon" class="material-symbols-outlined text-lg shrink-0 mt-0.5">check_circle</span>
+      <p id="toastMessage" class="text-sm font-medium"></p>
+    </div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="loadingView" class="flex-1 flex items-center justify-center p-6">
+    <div class="flex flex-col items-center gap-3 text-light-on-surface-variant">
+      <span class="w-10 h-10 rounded-full border-2 border-champagne border-t-light-primary animate-spin"></span>
+      <p class="text-sm">Cargando panel...</p>
+    </div>
+  </div>
+
+  <!-- Login View -->
+  <main id="loginView" class="hidden flex-1 flex items-center justify-center p-5">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-champagne rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+      <div class="flex flex-col items-center text-center gap-2">
+        <span class="w-12 h-12 rounded-full bg-light-secondary-container border border-champagne flex items-center justify-center text-light-primary">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">lock</span>
+        </span>
+        <h1 class="font-headline text-2xl font-semibold text-light-on-surface">Lili Lashes Admin</h1>
+        <p class="text-sm text-light-on-surface-variant">Inicia sesión para actualizar precios e imágenes de tu sitio web.</p>
+      </div>
+
+      <form id="loginForm" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="text-xs font-medium text-light-on-surface">Usuario</span>
+          <input id="loginUsername" type="text" required autocomplete="username" placeholder="Tu usuario" class="w-full rounded-xl border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 text-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="text-xs font-medium text-light-on-surface">Contraseña</span>
+          <div class="relative flex items-center">
+            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl border border-light-outline-variant bg-light-surface-container-lowest pl-3.5 pr-10 py-2.5 text-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <button type="button" id="togglePasswordBtn" aria-label="Mostrar u ocultar contraseña" class="absolute right-3 text-light-on-surface-variant hover:text-light-primary">
+              <span class="material-symbols-outlined text-lg">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <div id="loginError" class="hidden rounded-xl bg-light-error-container text-light-on-error-container px-3.5 py-2.5 text-xs font-medium"></div>
+
+        <button type="submit" id="loginSubmitBtn" class="mt-1 inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-light-primary text-light-on-primary text-sm font-medium hover:bg-light-secondary transition-colors">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">login</span>
+          <span>Ingresar al Panel</span>
+        </button>
+      </form>
+
+      <div class="pt-4 border-t border-light-outline-variant flex items-center justify-between text-xs text-light-on-surface-variant">
+        <a href="/" class="inline-flex items-center gap-1 hover:text-light-primary">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+          <span>Volver a la web</span>
+        </a>
+        <span>Acceso exclusivo</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dashboard View -->
+  <div id="dashboardView" class="hidden flex-1 flex flex-col">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-8 h-8 rounded-full bg-light-secondary-container border border-champagne flex items-center justify-center text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">tune</span>
+          </span>
+          <div class="min-w-0">
+            <span class="font-headline text-lg font-semibold block truncate">Panel Lili Lashes</span>
+            <span id="loggedUserBadge" class="text-xs text-light-on-surface-variant block truncate"></span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <span id="storageBadge" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border"></span>
+          <a href="/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant text-xs sm:text-sm font-medium hover:bg-light-surface-variant transition-colors">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
+            <span class="hidden sm:inline">Ver sitio</span>
+          </a>
+          <button type="button" id="logoutBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant text-xs sm:text-sm font-medium text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
+            <span class="hidden sm:inline">Salir</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 pb-28 flex flex-col gap-6">
+      <!-- Alerts -->
+      <div id="storageAlert" class="hidden rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 flex items-start gap-3">
+        <span class="material-symbols-outlined text-xl shrink-0 mt-0.5">warning</span>
+        <div>
+          <p class="font-semibold">Almacenamiento en Vercel pendiente de conectar</p>
+          <p class="text-xs mt-0.5">En tu proyecto de Vercel ve a <strong>Storage → Create Database → Blob</strong> y conéctalo al proyecto para habilitar la subida de fotos y guardar precios de forma permanente.</p>
+        </div>
+      </div>
+
+      <div id="defaultPassAlert" class="hidden rounded-xl border border-champagne bg-light-surface-container-low px-4 py-3 text-xs sm:text-sm text-light-on-surface flex items-start justify-between gap-3">
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-lg text-light-primary shrink-0 mt-0.5">security</span>
+          <p>Para reforzar la firma de sesiones, agrega la variable de entorno <code class="font-mono bg-light-surface-container px-1.5 py-0.5 rounded">SESSION_SECRET</code> en tu proyecto de Vercel.</p>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap items-center gap-2 border-b border-light-outline-variant pb-3">
+        <button type="button" data-tab="services" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-light-primary text-light-on-primary transition-colors">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">sell</span>
+          <span>Precios y Servicios</span>
+        </button>
+        <button type="button" data-tab="images" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-light-surface-container text-light-on-surface hover:bg-light-surface-variant transition-colors">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">photo_library</span>
+          <span>Imágenes del Sitio</span>
+        </button>
+        <button type="button" data-tab="payments" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-light-surface-container text-light-on-surface hover:bg-light-surface-variant transition-colors">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">payments</span>
+          <span>Métodos de Pago</span>
+        </button>
+        <button type="button" data-tab="certificates" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-light-surface-container text-light-on-surface hover:bg-light-surface-variant transition-colors">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">workspace_premium</span>
+          <span>Certificados</span>
+        </button>
+      </div>
+
+      <!-- Tab: Services & Prices -->
+      <section id="tabServices" class="flex flex-col gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-headline text-2xl font-semibold">Catálogo de Servicios y Precios</h2>
+            <p class="text-sm text-light-on-surface-variant">Los cambios se reflejan en las tarjetas del catálogo y en el selector de la agenda.</p>
+          </div>
+          <button type="button" id="addServiceBtn" class="inline-flex items-center justify-center gap-1.5 self-start px-4 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-champagne text-sm font-medium hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">add</span>
+            <span>Agregar servicio</span>
+          </button>
+        </div>
+
+        <div id="adminServicesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- Tab: Images -->
+      <section id="tabImages" class="hidden flex-col gap-5">
+        <div>
+          <h2 class="font-headline text-2xl font-semibold">Imágenes de Portada y Galería</h2>
+          <p class="text-sm text-light-on-surface-variant">Sube una foto desde tu teléfono o computadora, o pega un enlace directo (URL) de imagen.</p>
+        </div>
+
+        <div id="adminImagesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- Tab: Payment Methods -->
+      <section id="tabPayments" class="hidden flex-col gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-headline text-2xl font-semibold">Métodos y Datos de Pago</h2>
+            <p class="text-sm text-light-on-surface-variant">Edita tus cuentas bancarias, Pago Móvil, Zinli, Binance Pay o agrega nuevos métodos.</p>
+          </div>
+          <button type="button" id="addPaymentMethodBtn" class="inline-flex items-center justify-center gap-1.5 self-start px-4 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-champagne text-sm font-medium hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">add</span>
+            <span>Agregar método de pago</span>
+          </button>
+        </div>
+
+        <div id="adminPaymentMethodsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <div id="adminCashPaymentCard" class="bg-light-surface-container-low border border-champagne rounded-xl p-4 sm:p-5 flex flex-col gap-3"></div>
+      </section>
+
+      <!-- Tab: Certificates -->
+      <section id="tabCertificates" class="hidden flex-col gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-headline text-2xl font-semibold">Certificados y Diplomas</h2>
+            <p class="text-sm text-light-on-surface-variant">Agrega tus certificados obtenidos, sube la foto del diploma (opcional) y muéstralos en tu web.</p>
+          </div>
+          <button type="button" id="addCertificateBtn" class="inline-flex items-center justify-center gap-1.5 self-start px-4 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-champagne text-sm font-medium hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">add</span>
+            <span>Agregar certificado</span>
+          </button>
+        </div>
+
+        <div id="adminCertificatesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+    </main>
+
+    <!-- Sticky Footer Action Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur border-t border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="dirtyIndicator" class="hidden inline-flex items-center gap-1.5 text-xs font-medium text-amber-800 bg-amber-100 px-3 py-1 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span>Cambios sin guardar</span>
+          </span>
+          <button type="button" id="resetBtn" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-light-on-surface-variant hover:text-light-error transition-colors">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">restart_alt</span>
+            <span>Restaurar originales</span>
+          </button>
+        </div>
+
+        <button type="button" id="saveBtn" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary text-sm font-medium hover:bg-light-secondary active:scale-95 transition-all">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">save</span>
+          <span>Guardar cambios</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var state = {
+      config: null,
+      dirty: false,
+      activeTab: 'services',
+      storage: null
+    };
+
+    function showToast(message, type) {
+      var toast = document.getElementById('toast');
+      var icon = document.getElementById('toastIcon');
+      var msg = document.getElementById('toastMessage');
+      toast.className = 'fixed top-5 right-5 z-50 max-w-sm rounded-xl border px-4 py-3 shadow-lg transition-all';
+      if (type === 'error') {
+        toast.classList.add('bg-light-error-container', 'border-red-300', 'text-light-on-error-container');
+        icon.textContent = 'error';
+      } else {
+        toast.classList.add('bg-light-surface-container-lowest', 'border-light-tertiary', 'text-light-on-surface');
+        icon.textContent = 'check_circle';
+      }
+      msg.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(function () {
+        toast.classList.add('hidden');
+      }, 3600);
+    }
+
+    function setDirty(flag) {
+      state.dirty = flag;
+      var ind = document.getElementById('dirtyIndicator');
+      if (flag) ind.classList.remove('hidden');
+      else ind.classList.add('hidden');
+    }
+
+    function escapeAttr(val) {
+      return String(val == null ? '' : val)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        var isActive = btn.getAttribute('data-tab') === tab;
+        btn.classList.toggle('bg-light-primary', isActive);
+        btn.classList.toggle('text-light-on-primary', isActive);
+        btn.classList.toggle('bg-light-surface-container', !isActive);
+        btn.classList.toggle('text-light-on-surface', !isActive);
+      });
+      document.getElementById('tabServices').classList.toggle('hidden', tab !== 'services');
+      document.getElementById('tabImages').classList.toggle('hidden', tab !== 'images');
+      document.getElementById('tabImages').classList.toggle('flex', tab === 'images');
+      document.getElementById('tabPayments').classList.toggle('hidden', tab !== 'payments');
+      document.getElementById('tabPayments').classList.toggle('flex', tab === 'payments');
+      document.getElementById('tabCertificates').classList.toggle('hidden', tab !== 'certificates');
+      document.getElementById('tabCertificates').classList.toggle('flex', tab === 'certificates');
+    }
+
+    function renderServicesEditor() {
+      var container = document.getElementById('adminServicesList');
+      container.innerHTML = '';
+      state.config.services.forEach(function (svc, idx) {
+        var card = document.createElement('div');
+        card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 sm:p-5 flex flex-col gap-3';
+        card.innerHTML =
+          '<div class="flex items-center justify-between gap-2">' +
+            '<span class="text-xs font-medium uppercase tracking-wider text-light-primary">Servicio #' + (idx + 1) + '</span>' +
+            (state.config.services.length > 1
+              ? '<button type="button" data-del="' + idx + '" class="inline-flex items-center gap-1 text-xs text-light-on-surface-variant hover:text-light-error"><span class="material-symbols-outlined text-base">delete</span>Eliminar</button>'
+              : '') +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
+            '<label class="sm:col-span-2 flex flex-col gap-1">' +
+              '<span class="text-xs font-medium text-light-on-surface">Nombre del servicio</span>' +
+              '<input type="text" data-field="title" data-idx="' + idx + '" value="' + escapeAttr(svc.title) + '" class="w-full rounded-lg border border-light-outline-variant px-3 py-2 text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+            '</label>' +
+            '<label class="flex flex-col gap-1">' +
+              '<span class="text-xs font-medium text-light-on-surface">Precio</span>' +
+              '<input type="text" data-field="price" data-idx="' + idx + '" value="' + escapeAttr(svc.price) + '" placeholder="$25" class="w-full rounded-lg border border-champagne bg-light-surface-container-low px-3 py-2 font-mono text-sm font-semibold text-light-primary focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+            '</label>' +
+          '</div>' +
+          '<label class="flex flex-col gap-1">' +
+            '<span class="text-xs font-medium text-light-on-surface">Duración estimada</span>' +
+            '<input type="text" data-field="duration" data-idx="' + idx + '" value="' + escapeAttr(svc.duration) + '" placeholder="90 – 120 min" class="w-full rounded-lg border border-light-outline-variant px-3 py-2 text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+          '</label>' +
+          '<label class="flex flex-col gap-1">' +
+            '<span class="text-xs font-medium text-light-on-surface">Descripción</span>' +
+            '<textarea rows="2" data-field="description" data-idx="' + idx + '" class="w-full rounded-lg border border-light-outline-variant px-3 py-2 text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">' + escapeAttr(svc.description) + '</textarea>' +
+          '</label>';
+
+        card.querySelectorAll('input, textarea').forEach(function (input) {
+          input.addEventListener('input', function () {
+            var i = Number(input.getAttribute('data-idx'));
+            var field = input.getAttribute('data-field');
+            state.config.services[i][field] = input.value;
+            setDirty(true);
+          });
+        });
+
+        var delBtn = card.querySelector('[data-del]');
+        if (delBtn) {
+          delBtn.addEventListener('click', function () {
+            state.config.services.splice(idx, 1);
+            setDirty(true);
+            renderServicesEditor();
+          });
+        }
+        container.appendChild(card);
+      });
+    }
+
+    // Client-side image optimization so large phone photos fit cleanly under Vercel's 4.5MB body limit
+    function compressImageFile(file) {
+      return new Promise(function (resolve, reject) {
+        if (file.type === 'image/gif' || file.size <= 1.2 * 1024 * 1024) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            resolve({
+              filename: file.name,
+              contentType: file.type || 'image/jpeg',
+              dataBase64: reader.result
+            });
+          };
+          reader.onerror = function () { reject(new Error('No se pudo leer el archivo.')); };
+          reader.readAsDataURL(file);
+          return;
+        }
+
+        var img = new Image();
+        var objectUrl = URL.createObjectURL(file);
+        img.onload = function () {
+          URL.revokeObjectURL(objectUrl);
+          var maxDim = 1600;
+          var w = img.width;
+          var h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          var outMime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+          var dataUrl = canvas.toDataURL(outMime, 0.86);
+          resolve({
+            filename: file.name,
+            contentType: outMime,
+            dataBase64: dataUrl
+          });
+        };
+        img.onerror = function () {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error('Imagen no válida.'));
+        };
+        img.src = objectUrl;
+      });
+    }
+
+    function renderImagesEditor() {
+      var container = document.getElementById('adminImagesList');
+      container.innerHTML = '';
+      var order = ['hero', 'about', 'galleryBeforeAfter', 'galleryWork1', 'galleryWork2', 'galleryWork3'];
+      order.forEach(function (slot) {
+        var imgCfg = state.config.images[slot];
+        if (!imgCfg) return;
+        var isGallery = slot.indexOf('gallery') === 0;
+
+        var card = document.createElement('div');
+        card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col gap-3';
+        card.innerHTML =
+          '<div class="flex items-center justify-between gap-2">' +
+            '<span class="text-sm font-semibold text-light-on-surface">' + escapeAttr(imgCfg.label) + '</span>' +
+          '</div>' +
+          '<div class="relative rounded-lg overflow-hidden border border-champagne bg-light-surface-container-low aspect-[4/3]">' +
+            '<img data-preview="' + slot + '" src="' + escapeAttr(imgCfg.url) + '" alt="' + escapeAttr(imgCfg.alt) + '" class="w-full h-full object-cover">' +
+            '<div data-uploading="' + slot + '" class="hidden absolute inset-0 bg-black/45 text-white flex flex-col items-center justify-center gap-1 text-xs font-medium">' +
+              '<span class="w-6 h-6 rounded-full border-2 border-white/40 border-t-white animate-spin"></span>' +
+              '<span>Subiendo imagen...</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex items-center gap-2">' +
+            '<label class="flex-1 cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-light-primary text-light-on-primary text-xs font-medium hover:bg-light-secondary transition-colors">' +
+              '<span class="material-symbols-outlined text-base">upload</span>' +
+              '<span>Subir foto</span>' +
+              '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" data-file-slot="' + slot + '">' +
+            '</label>' +
+          '</div>' +
+          '<label class="flex flex-col gap-1">' +
+            '<span class="text-xs font-medium text-light-on-surface-variant">URL de la imagen</span>' +
+            '<input type="url" data-img-field="url" data-slot="' + slot + '" value="' + escapeAttr(imgCfg.url) + '" placeholder="https://..." class="w-full rounded-lg border border-light-outline-variant px-3 py-1.5 font-mono text-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+          '</label>' +
+          (isGallery
+            ? '<label class="flex flex-col gap-1">' +
+                '<span class="text-xs font-medium text-light-on-surface-variant">Título en galería</span>' +
+                '<input type="text" data-img-field="title" data-slot="' + slot + '" value="' + escapeAttr(imgCfg.title) + '" class="w-full rounded-lg border border-light-outline-variant px-3 py-1.5 text-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+              '</label>' +
+              '<label class="flex flex-col gap-1">' +
+                '<span class="text-xs font-medium text-light-on-surface-variant">Descripción corta</span>' +
+                '<input type="text" data-img-field="subtitle" data-slot="' + slot + '" value="' + escapeAttr(imgCfg.subtitle) + '" class="w-full rounded-lg border border-light-outline-variant px-3 py-1.5 text-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+              '</label>'
+            : '') +
+          '<label class="flex flex-col gap-1">' +
+            '<span class="text-xs font-medium text-light-on-surface-variant">Texto alternativo (SEO / accesibilidad)</span>' +
+            '<input type="text" data-img-field="alt" data-slot="' + slot + '" value="' + escapeAttr(imgCfg.alt) + '" class="w-full rounded-lg border border-light-outline-variant px-3 py-1.5 text-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+          '</label>';
+
+        card.querySelectorAll('[data-img-field]').forEach(function (input) {
+          input.addEventListener('input', function () {
+            var field = input.getAttribute('data-img-field');
+            state.config.images[slot][field] = input.value;
+            if (field === 'url') {
+              var preview = card.querySelector('[data-preview="' + slot + '"]');
+              if (preview && input.value.trim()) preview.src = input.value.trim();
+            }
+            setDirty(true);
+          });
+        });
+
+        var fileInput = card.querySelector('[data-file-slot="' + slot + '"]');
+        fileInput.addEventListener('change', async function () {
+          var file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          var overlay = card.querySelector('[data-uploading="' + slot + '"]');
+          overlay.classList.remove('hidden');
+          try {
+            var payload = await compressImageFile(file);
+            var res = await fetch('/api/upload', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            var data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Error al subir la imagen.');
+
+            state.config.images[slot].url = data.url;
+            card.querySelector('[data-preview="' + slot + '"]').src = data.url;
+            card.querySelector('[data-img-field="url"]').value = data.url;
+            setDirty(true);
+            showToast('Imagen subida. Pulsa "Guardar cambios" para publicarla.');
+          } catch (err) {
+            showToast(err.message || 'No se pudo subir la imagen.', 'error');
+          } finally {
+            overlay.classList.add('hidden');
+            fileInput.value = '';
+          }
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    var PAYMENT_ICON_OPTIONS = [
+      { value: 'smartphone', label: 'Teléfono / Pago Móvil' },
+      { value: 'account_balance', label: 'Banco / Transferencia' },
+      { value: 'wallet', label: 'Billetera (Zinli / PayPal)' },
+      { value: 'currency_exchange', label: 'Cripto (Binance / USDT)' },
+      { value: 'attach_money', label: 'Dólares / Zelle' },
+      { value: 'credit_card', label: 'Tarjeta' },
+      { value: 'qr_code_2', label: 'Código QR' },
+      { value: 'payments', label: 'Pagos general' }
+    ];
+
+    function renderPaymentsEditor() {
+      if (!Array.isArray(state.config.paymentMethods)) {
+        state.config.paymentMethods = [];
+      }
+      if (!state.config.cashPayment || typeof state.config.cashPayment !== 'object') {
+        state.config.cashPayment = {
+          enabled: true,
+          title: 'Efectivo en estudio',
+          description: ''
+        };
+      }
+
+      var container = document.getElementById('adminPaymentMethodsList');
+      container.innerHTML = '';
+
+      state.config.paymentMethods.forEach(function (pm, idx) {
+        if (!Array.isArray(pm.fields)) pm.fields = [];
+        var card = document.createElement('div');
+        card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 sm:p-5 flex flex-col gap-3';
+
+        var iconOptionsHtml = PAYMENT_ICON_OPTIONS.map(function (opt) {
+          var selected = (pm.icon || 'payments') === opt.value ? ' selected' : '';
+          return '<option value="' + opt.value + '"' + selected + '>' + escapeAttr(opt.label) + '</option>';
+        }).join('');
+
+        var fieldsRowsHtml = pm.fields.map(function (f, fIdx) {
+          return (
+            '<div class="grid grid-cols-12 gap-2 items-center" data-field-row="' + fIdx + '">' +
+              '<input type="text" placeholder="Etiqueta (ej. Banco)" data-pm-f="label" data-fidx="' + fIdx + '" value="' + escapeAttr(f.label) + '" class="col-span-4 rounded-lg border border-light-outline-variant px-2.5 py-1.5 text-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+              '<input type="text" placeholder="Dato / Valor" data-pm-f="value" data-fidx="' + fIdx + '" value="' + escapeAttr(f.value) + '" class="col-span-6 rounded-lg border border-light-outline-variant px-2.5 py-1.5 text-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+              '<label class="col-span-1 flex items-center justify-center cursor-pointer" title="Fuente monoespaciada para números">' +
+                '<input type="checkbox" data-pm-f="mono" data-fidx="' + fIdx + '" ' + (f.mono ? 'checked' : '') + ' class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">' +
+              '</label>' +
+              '<button type="button" data-del-field="' + fIdx + '" title="Quitar dato" class="col-span-1 inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-error">' +
+                '<span class="material-symbols-outlined text-base">close</span>' +
+              '</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        card.innerHTML =
+          '<div class="flex items-center justify-between gap-2">' +
+            '<label class="inline-flex items-center gap-2 text-xs font-medium text-light-on-surface cursor-pointer">' +
+              '<input type="checkbox" data-pm-enabled="' + idx + '" ' + (pm.enabled !== false ? 'checked' : '') + ' class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">' +
+              '<span>Mostrar método #' + (idx + 1) + '</span>' +
+            '</label>' +
+            '<button type="button" data-del-pm="' + idx + '" class="inline-flex items-center gap-1 text-xs text-light-on-surface-variant hover:text-light-error">' +
+              '<span class="material-symbols-outlined text-base">delete</span>Eliminar' +
+            '</button>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+            '<label class="flex flex-col gap-1">' +
+              '<span class="text-xs font-medium text-light-on-surface">Nombre del método</span>' +
+              '<input type="text" data-pm-field="name" value="' + escapeAttr(pm.name) + '" placeholder="Ej. Pago Móvil / Zelle" class="w-full rounded-lg border border-light-outline-variant px-3 py-2 text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+            '</label>' +
+            '<label class="flex flex-col gap-1">' +
+              '<span class="text-xs font-medium text-light-on-surface">Ícono</span>' +
+              '<select data-pm-field="icon" class="w-full rounded-lg border border-light-outline-variant px-3 py-2 text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+                iconOptionsHtml +
+              '</select>' +
+            '</label>' +
+          '</div>' +
+          '<div class="flex flex-col gap-2 pt-1">' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="text-xs font-medium text-light-on-surface">Datos mostrados (Etiqueta / Valor / Mono)</span>' +
+              '<button type="button" data-add-field="' + idx + '" class="inline-flex items-center gap-1 text-xs font-medium text-light-primary hover:underline">' +
+                '<span class="material-symbols-outlined text-sm">add</span>Agregar dato' +
+              '</button>' +
+            '</div>' +
+            '<div class="flex flex-col gap-2">' + fieldsRowsHtml + '</div>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 border-t border-light-outline-variant">' +
+            '<label class="sm:col-span-2 flex flex-col gap-1">' +
+              '<span class="text-xs font-medium text-light-on-surface-variant">Texto que se copia al pulsar el botón</span>' +
+              '<input type="text" data-pm-field="copyValue" value="' + escapeAttr(pm.copyValue) + '" placeholder="Ej. 0422-0144808" class="w-full rounded-lg border border-light-outline-variant px-3 py-1.5 font-mono text-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+            '</label>' +
+            '<label class="flex flex-col gap-1">' +
+              '<span class="text-xs font-medium text-light-on-surface-variant">Texto del botón</span>' +
+              '<input type="text" data-pm-field="copyLabel" value="' + escapeAttr(pm.copyLabel || 'Copiar datos') + '" placeholder="Copiar datos" class="w-full rounded-lg border border-light-outline-variant px-3 py-1.5 text-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+            '</label>' +
+          '</div>';
+
+        var enabledCb = card.querySelector('[data-pm-enabled]');
+        enabledCb.addEventListener('change', function () {
+          state.config.paymentMethods[idx].enabled = enabledCb.checked;
+          setDirty(true);
+        });
+
+        card.querySelector('[data-del-pm]').addEventListener('click', function () {
+          state.config.paymentMethods.splice(idx, 1);
+          setDirty(true);
+          renderPaymentsEditor();
+        });
+
+        card.querySelectorAll('[data-pm-field]').forEach(function (el) {
+          var ev = el.tagName === 'SELECT' ? 'change' : 'input';
+          el.addEventListener(ev, function () {
+            var key = el.getAttribute('data-pm-field');
+            state.config.paymentMethods[idx][key] = el.value;
+            setDirty(true);
+          });
+        });
+
+        card.querySelectorAll('[data-pm-f]').forEach(function (el) {
+          var fIdx = Number(el.getAttribute('data-fidx'));
+          var fKey = el.getAttribute('data-pm-f');
+          var ev = el.type === 'checkbox' ? 'change' : 'input';
+          el.addEventListener(ev, function () {
+            state.config.paymentMethods[idx].fields[fIdx][fKey] =
+              el.type === 'checkbox' ? el.checked : el.value;
+            setDirty(true);
+          });
+        });
+
+        card.querySelectorAll('[data-del-field]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var fIdx = Number(btn.getAttribute('data-del-field'));
+            state.config.paymentMethods[idx].fields.splice(fIdx, 1);
+            setDirty(true);
+            renderPaymentsEditor();
+          });
+        });
+
+        card.querySelector('[data-add-field]').addEventListener('click', function () {
+          state.config.paymentMethods[idx].fields.push({
+            label: 'Dato',
+            value: '',
+            mono: false
+          });
+          setDirty(true);
+          renderPaymentsEditor();
+        });
+
+        container.appendChild(card);
+      });
+
+      // Render cash note editor
+      var cashCard = document.getElementById('adminCashPaymentCard');
+      var cash = state.config.cashPayment;
+      cashCard.innerHTML =
+        '<div class="flex items-center justify-between gap-2">' +
+          '<div class="flex items-center gap-2">' +
+            '<span class="material-symbols-outlined text-lg text-light-primary">payments</span>' +
+            '<span class="text-sm font-semibold text-light-on-surface">Tarjeta de Efectivo / Nota adicional</span>' +
+          '</div>' +
+          '<label class="inline-flex items-center gap-2 text-xs font-medium text-light-on-surface cursor-pointer">' +
+            '<input type="checkbox" id="cashEnabledCb" ' + (cash.enabled !== false ? 'checked' : '') + ' class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">' +
+            '<span>Visible en la web</span>' +
+          '</label>' +
+        '</div>' +
+        '<label class="flex flex-col gap-1">' +
+          '<span class="text-xs font-medium text-light-on-surface">Título</span>' +
+          '<input type="text" id="cashTitleInput" value="' + escapeAttr(cash.title) + '" class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+        '</label>' +
+        '<label class="flex flex-col gap-1">' +
+          '<span class="text-xs font-medium text-light-on-surface">Descripción / Aviso</span>' +
+          '<textarea id="cashDescInput" rows="2" class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">' + escapeAttr(cash.description) + '</textarea>' +
+        '</label>';
+
+      document.getElementById('cashEnabledCb').addEventListener('change', function () {
+        state.config.cashPayment.enabled = this.checked;
+        setDirty(true);
+      });
+      document.getElementById('cashTitleInput').addEventListener('input', function () {
+        state.config.cashPayment.title = this.value;
+        setDirty(true);
+      });
+      document.getElementById('cashDescInput').addEventListener('input', function () {
+        state.config.cashPayment.description = this.value;
+        setDirty(true);
+      });
+    }
+
+    function renderCertificatesEditor() {
+      if (!Array.isArray(state.config.certificates)) {
+        state.config.certificates = [];
+      }
+      var container = document.getElementById('adminCertificatesList');
+      container.innerHTML = '';
+
+      if (state.config.certificates.length === 0) {
+        container.innerHTML =
+          '<div class="md:col-span-2 lg:col-span-3 rounded-xl border border-dashed border-champagne bg-light-surface-container-low p-6 text-center text-sm text-light-on-surface-variant">' +
+            'No hay certificados agregados todavía. Haz clic en <strong>“Agregar certificado”</strong> para añadir el primero.' +
+          '</div>';
+        return;
+      }
+
+      state.config.certificates.forEach(function (cert, idx) {
+        var card = document.createElement('div');
+        card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col gap-3';
+        var hasImg = Boolean((cert.imageUrl || '').trim());
+
+        card.innerHTML =
+          '<div class="flex items-center justify-between gap-2">' +
+            '<label class="inline-flex items-center gap-2 text-xs font-medium text-light-on-surface cursor-pointer">' +
+              '<input type="checkbox" data-cert-enabled="' + idx + '" ' + (cert.enabled !== false ? 'checked' : '') + ' class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">' +
+              '<span>Mostrar #' + (idx + 1) + '</span>' +
+            '</label>' +
+            '<button type="button" data-del-cert="' + idx + '" class="inline-flex items-center gap-1 text-xs text-light-on-surface-variant hover:text-light-error">' +
+              '<span class="material-symbols-outlined text-base">delete</span>Eliminar' +
+            '</button>' +
+          '</div>' +
+          '<div class="relative rounded-lg overflow-hidden border border-champagne bg-light-surface-container-low aspect-[4/3] flex items-center justify-center">' +
+            (hasImg
+              ? '<img data-cert-preview="' + idx + '" src="' + escapeAttr(cert.imageUrl) + '" alt="' + escapeAttr(cert.title) + '" class="w-full h-full object-cover">'
+              : '<div data-cert-placeholder="' + idx + '" class="flex flex-col items-center gap-1 text-light-on-surface-variant px-4 text-center">' +
+                  '<span class="material-symbols-outlined text-3xl text-light-primary">workspace_premium</span>' +
+                  '<span class="text-xs">Sin foto (opcional). Puedes subir tu diploma o dejarlo solo con texto.</span>' +
+                '</div>') +
+            '<div data-cert-uploading="' + idx + '" class="hidden absolute inset-0 bg-black/45 text-white flex flex-col items-center justify-center gap-1 text-xs font-medium">' +
+              '<span class="w-6 h-6 rounded-full border-2 border-white/40 border-t-white animate-spin"></span>' +
+              '<span>Subiendo certificado...</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex items-center gap-2">' +
+            '<label class="flex-1 cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-light-primary text-light-on-primary text-xs font-medium hover:bg-light-secondary transition-colors">' +
+              '<span class="material-symbols-outlined text-base">upload</span>' +
+              '<span>Subir foto del certificado</span>' +
+              '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" data-cert-file="' + idx + '">' +
+            '</label>' +
+            (hasImg
+              ? '<button type="button" data-cert-clear-img="' + idx + '" title="Quitar foto" class="inline-flex items-center justify-center px-3 py-2 rounded-full border border-light-outline-variant text-xs text-light-on-surface-variant hover:text-light-error">Quitar</button>'
+              : '') +
+          '</div>' +
+          '<label class="flex flex-col gap-1">' +
+            '<span class="text-xs font-medium text-light-on-surface-variant">URL de imagen (opcional)</span>' +
+            '<input type="url" data-cert-field="imageUrl" data-idx="' + idx + '" value="' + escapeAttr(cert.imageUrl || '') + '" placeholder="https://..." class="w-full rounded-lg border border-light-outline-variant px-3 py-1.5 font-mono text-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+          '</label>' +
+          '<label class="flex flex-col gap-1">' +
+            '<span class="text-xs font-medium text-light-on-surface">Título del certificado</span>' +
+            '<input type="text" data-cert-field="title" data-idx="' + idx + '" value="' + escapeAttr(cert.title) + '" placeholder="Ej. Certificación Volumen Ruso" class="w-full rounded-lg border border-light-outline-variant px-3 py-2 text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+          '</label>' +
+          '<div class="grid grid-cols-3 gap-2">' +
+            '<label class="col-span-2 flex flex-col gap-1">' +
+              '<span class="text-xs font-medium text-light-on-surface">Academia / Institución</span>' +
+              '<input type="text" data-cert-field="institution" data-idx="' + idx + '" value="' + escapeAttr(cert.institution || '') + '" placeholder="Ej. Lash Academy" class="w-full rounded-lg border border-light-outline-variant px-3 py-1.5 text-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+            '</label>' +
+            '<label class="flex flex-col gap-1">' +
+              '<span class="text-xs font-medium text-light-on-surface">Año</span>' +
+              '<input type="text" data-cert-field="year" data-idx="' + idx + '" value="' + escapeAttr(cert.year || '') + '" placeholder="2026" class="w-full rounded-lg border border-light-outline-variant px-3 py-1.5 font-mono text-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+            '</label>' +
+          '</div>' +
+          '<label class="flex flex-col gap-1">' +
+            '<span class="text-xs font-medium text-light-on-surface">Descripción breve (opcional)</span>' +
+            '<textarea rows="2" data-cert-field="description" data-idx="' + idx + '" class="w-full rounded-lg border border-light-outline-variant px-3 py-1.5 text-xs focus:border-light-primary focus:ring-1 focus:ring-light-primary">' + escapeAttr(cert.description || '') + '</textarea>' +
+          '</label>';
+
+        card.querySelector('[data-cert-enabled]').addEventListener('change', function () {
+          state.config.certificates[idx].enabled = this.checked;
+          setDirty(true);
+        });
+
+        card.querySelector('[data-del-cert]').addEventListener('click', function () {
+          state.config.certificates.splice(idx, 1);
+          setDirty(true);
+          renderCertificatesEditor();
+        });
+
+        var clearBtn = card.querySelector('[data-cert-clear-img]');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            state.config.certificates[idx].imageUrl = '';
+            setDirty(true);
+            renderCertificatesEditor();
+          });
+        }
+
+        card.querySelectorAll('[data-cert-field]').forEach(function (input) {
+          input.addEventListener('input', function () {
+            var field = input.getAttribute('data-cert-field');
+            state.config.certificates[idx][field] = input.value;
+            setDirty(true);
+            if (field === 'imageUrl') {
+              var preview = card.querySelector('[data-cert-preview="' + idx + '"]');
+              if (preview && input.value.trim()) preview.src = input.value.trim();
+            }
+          });
+        });
+
+        var fileInput = card.querySelector('[data-cert-file="' + idx + '"]');
+        fileInput.addEventListener('change', async function () {
+          var file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          var overlay = card.querySelector('[data-cert-uploading="' + idx + '"]');
+          overlay.classList.remove('hidden');
+          try {
+            var payload = await compressImageFile(file);
+            var res = await fetch('/api/upload', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            var data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Error al subir la imagen.');
+            state.config.certificates[idx].imageUrl = data.url;
+            setDirty(true);
+            renderCertificatesEditor();
+            showToast('Foto de certificado subida. Pulsa "Guardar cambios" para publicarla.');
+          } catch (err) {
+            showToast(err.message || 'No se pudo subir la imagen.', 'error');
+          } finally {
+            overlay.classList.add('hidden');
+            fileInput.value = '';
+          }
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function updateStorageBadges(authData) {
+      var badge = document.getElementById('storageBadge');
+      var storageAlert = document.getElementById('storageAlert');
+      var defaultPassAlert = document.getElementById('defaultPassAlert');
+      var storage = authData.storage || {};
+
+      if (storage.label) {
+        badge.textContent = storage.label;
+        badge.classList.remove('hidden');
+        badge.className = 'hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ' +
+          (storage.persistent
+            ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+            : 'bg-amber-50 border-amber-200 text-amber-800');
+      }
+      storageAlert.classList.toggle('hidden', Boolean(storage.persistent));
+      defaultPassAlert.classList.toggle('hidden', !authData.usingDefaultPassword);
+    }
+
+    async function loadDashboard(authData) {
+      document.getElementById('loggedUserBadge').textContent = 'Sesión: ' + (authData.user || 'admin');
+      updateStorageBadges(authData);
+
+      var res = await fetch('/api/config', { cache: 'no-store' });
+      state.config = await res.json();
+      setDirty(false);
+      renderServicesEditor();
+      renderImagesEditor();
+      renderPaymentsEditor();
+      renderCertificatesEditor();
+
+      document.getElementById('loadingView').classList.add('hidden');
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+    }
+
+    async function init() {
+      try {
+        var res = await fetch('/api/auth', { cache: 'no-store' });
+        var data = await res.json();
+        if (data.authenticated) {
+          await loadDashboard(data);
+        } else {
+          if (data.credentialsConfigured === false) {
+            var errEl = document.getElementById('loginError');
+            errEl.textContent = 'Configura ADMIN_USER y ADMIN_PASSWORD en las variables de entorno de Vercel (o .env local) para iniciar sesión.';
+            errEl.classList.remove('hidden');
+          }
+          document.getElementById('loadingView').classList.add('hidden');
+          document.getElementById('loginView').classList.remove('hidden');
+        }
+      } catch (err) {
+        document.getElementById('loadingView').classList.add('hidden');
+        document.getElementById('loginView').classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('togglePasswordBtn').addEventListener('click', function () {
+      var input = document.getElementById('loginPassword');
+      var icon = this.querySelector('span');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var errEl = document.getElementById('loginError');
+      var btn = document.getElementById('loginSubmitBtn');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+
+      try {
+        var res = await fetch('/api/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'login',
+            username: document.getElementById('loginUsername').value.trim(),
+            password: document.getElementById('loginPassword').value
+          })
+        });
+        var data = await res.json();
+        if (!res.ok) {
+          errEl.textContent = data.error || 'Credenciales incorrectas.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        await loadDashboard(data);
+      } catch (err) {
+        errEl.textContent = 'No se pudo conectar con el servidor.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async function () {
+      await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'logout' })
+      });
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('loginView').classList.remove('hidden');
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        switchTab(btn.getAttribute('data-tab'));
+      });
+    });
+
+    document.getElementById('addServiceBtn').addEventListener('click', function () {
+      state.config.services.push({
+        id: 'nuevo-servicio-' + Date.now(),
+        title: 'Nuevo Servicio',
+        price: '$20',
+        duration: '60 min',
+        description: 'Descripción del tratamiento personalizado.'
+      });
+      setDirty(true);
+      renderServicesEditor();
+    });
+
+    document.getElementById('addPaymentMethodBtn').addEventListener('click', function () {
+      if (!Array.isArray(state.config.paymentMethods)) {
+        state.config.paymentMethods = [];
+      }
+      state.config.paymentMethods.push({
+        id: 'metodo-' + Date.now(),
+        name: 'Nuevo Método de Pago',
+        icon: 'attach_money',
+        enabled: true,
+        fields: [
+          { label: 'Cuenta / Correo', value: '', mono: false },
+          { label: 'Titular', value: 'Liliana Carvajal', mono: false }
+        ],
+        copyValue: '',
+        copyLabel: 'Copiar datos'
+      });
+      setDirty(true);
+      renderPaymentsEditor();
+    });
+
+    document.getElementById('addCertificateBtn').addEventListener('click', function () {
+      if (!Array.isArray(state.config.certificates)) {
+        state.config.certificates = [];
+      }
+      state.config.certificates.push({
+        id: 'cert-' + Date.now(),
+        title: 'Nuevo Certificado',
+        institution: 'Academia / Curso',
+        year: String(new Date().getFullYear()),
+        description: '',
+        imageUrl: '',
+        enabled: true
+      });
+      setDirty(true);
+      renderCertificatesEditor();
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', async function () {
+      var btn = this;
+      btn.disabled = true;
+      try {
+        var res = await fetch('/api/config', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state.config)
+        });
+        var data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'No se pudieron guardar los cambios.');
+        state.config = data.config;
+        setDirty(false);
+        renderServicesEditor();
+        renderImagesEditor();
+        renderPaymentsEditor();
+        renderCertificatesEditor();
+        showToast('¡Cambios guardados y publicados en el sitio web!');
+      } catch (err) {
+        showToast(err.message || 'Error al guardar.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', async function () {
+      if (!confirm('¿Seguro que quieres restaurar todos los precios, imágenes, métodos de pago y certificados originales?')) return;
+      try {
+        var res = await fetch('/api/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'reset' })
+        });
+        var data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'No se pudo restaurar.');
+        state.config = data.config;
+        setDirty(false);
+        renderServicesEditor();
+        renderImagesEditor();
+        renderPaymentsEditor();
+        renderCertificatesEditor();
+        showToast('Valores originales restaurados.');
+      } catch (err) {
+        showToast(err.message || 'Error al restaurar.', 'error');
+      }
+    });
+
+    window.addEventListener('beforeunload', function (e) {
+      if (state.dirty) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    init();
+  </script>
+</body></html>
